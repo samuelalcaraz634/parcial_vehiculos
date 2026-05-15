@@ -1,0 +1,53 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36221.1
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Presentaciones", "Presentaciones", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Servicios", "Servicios", "{B9E4E675-901F-4FD1-A141-4F56FB691167}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "sa_vehiculos_lib", "sa_vehiculos_lib\sa_vehiculos_lib.csproj", "{B9AB1415-44B6-4C5A-BD05-F7628BF826AB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "sa_vehiculos_aspn", "sa_vehiculos_aspn\sa_vehiculos_aspn.csproj", "{7AB086CC-B62B-4FA0-8F5C-04AE24C4D61D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "sa_vehiculos_aspnpresentacion", "sa_vehiculos_aspnpresentacion\sa_vehiculos_aspnpresentacion.csproj", "{42299F1A-0FF5-46FE-9700-7612463039B1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "presentaciones_lib_sa", "presentaciones_lib_sa\presentaciones_lib_sa.csproj", "{27B92E46-2222-44D1-AA4E-0CD917586BF2}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B9AB1415-44B6-4C5A-BD05-F7628BF826AB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B9AB1415-44B6-4C5A-BD05-F7628BF826AB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B9AB1415-44B6-4C5A-BD05-F7628BF826AB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B9AB1415-44B6-4C5A-BD05-F7628BF826AB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7AB086CC-B62B-4FA0-8F5C-04AE24C4D61D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7AB086CC-B62B-4FA0-8F5C-04AE24C4D61D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7AB086CC-B62B-4FA0-8F5C-04AE24C4D61D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7AB086CC-B62B-4FA0-8F5C-04AE24C4D61D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{42299F1A-0FF5-46FE-9700-7612463039B1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{42299F1A-0FF5-46FE-9700-7612463039B1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{42299F1A-0FF5-46FE-9700-7612463039B1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{42299F1A-0FF5-46FE-9700-7612463039B1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{27B92E46-2222-44D1-AA4E-0CD917586BF2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{27B92E46-2222-44D1-AA4E-0CD917586BF2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{27B92E46-2222-44D1-AA4E-0CD917586BF2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{27B92E46-2222-44D1-AA4E-0CD917586BF2}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{B9AB1415-44B6-4C5A-BD05-F7628BF826AB} = {B9E4E675-901F-4FD1-A141-4F56FB691167}
+		{7AB086CC-B62B-4FA0-8F5C-04AE24C4D61D} = {B9E4E675-901F-4FD1-A141-4F56FB691167}
+		{42299F1A-0FF5-46FE-9700-7612463039B1} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{27B92E46-2222-44D1-AA4E-0CD917586BF2} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {0A283C45-7717-4ABE-95DC-504C3EFF9F9B}
+	EndGlobalSection
+EndGlobal
