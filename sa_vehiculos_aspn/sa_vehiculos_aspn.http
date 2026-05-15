@@ -1,0 +1,6 @@
+@sa_vehiculos_aspn_HostAddress = http://localhost:5098
+
+GET {{sa_vehiculos_aspn_HostAddress}}//
+Accept: application/json
+
+###

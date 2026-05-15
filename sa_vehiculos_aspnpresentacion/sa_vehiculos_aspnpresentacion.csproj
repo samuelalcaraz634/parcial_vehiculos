@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+
+	<ItemGroup>
+		<ProjectReference Include="..\sa_vehiculos_aspn\sa_vehiculos_aspn.csproj" />
+		<ProjectReference Include="..\sa_vehiculos_lib\sa_vehiculos_lib.csproj" />
+		<ProjectReference Include="..\presentaciones_lib_sa\presentaciones_lib_sa.csproj" />
+	</ItemGroup>
+
+</Project>

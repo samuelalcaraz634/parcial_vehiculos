@@ -1,0 +1,4 @@
+C:\Users\steva\Desktop\Vehiculos\sa_vehiculos_aspn\obj\Debug\net8.0\staticwebassets.build.json
+C:\Users\steva\Desktop\Vehiculos\sa_vehiculos_aspn\obj\Debug\net8.0\staticwebassets.build.json
+C:\Users\steva\Desktop\Vehiculos\sa_vehiculos_aspn\obj\Debug\net8.0\staticwebassets.build.json
+C:\Users\steva\Desktop\Vehiculos\sa_vehiculos_aspn\obj\Debug\net8.0\staticwebassets.build.json

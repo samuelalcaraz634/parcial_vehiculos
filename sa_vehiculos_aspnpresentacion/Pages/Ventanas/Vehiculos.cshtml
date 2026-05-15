@@ -1,0 +1,129 @@
+@page
+@model VentasModel
+@{
+    ViewData["Title"] = "Ventas";
+}
+
+<div class="text-center">
+    <form method="POST" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+
+        <h1 class="display-4">Ventas</h1>
+
+        <div class="bt_panel_buttons">
+            <input type="submit" value="Refrescar" asp-page-handler="BtRefrescar" />
+            <input type="submit" value="Nuevo"     asp-page-handler="BtNuevo" />
+            <input type="submit" value="Guardar"   asp-page-handler="BtGuardar" />
+        </div>
+
+        @if (Model.Ventas != null)
+        {
+            <div>
+                <div class="form-group">
+                    <label>Código</label>
+                    <input class="form-control" asp-for="Ventas.Codigo" />
+                </div>
+                <div class="form-group">
+                    <label>Cliente</label>
+                    <input class="form-control" asp-for="Ventas.Cliente" />
+                </div>
+                <div class="form-group">
+                    <label>Vehículo</label>
+                    <input class="form-control" asp-for="Ventas.Vehiculo" />
+                </div>
+                <div class="form-group">
+                    <label>Cantidad</label>
+                    <input class="form-control" type="number" min="1" asp-for="Ventas.Cantidad" />
+                </div>
+
+                <hr />
+                <h5>Detalle</h5>
+                <table class="table table-bordered">
+                    <tr>
+                        <th>Producto</th>
+                        <th>Precio</th>
+                        <th>Cantidad</th>
+                        <th>IVA</th>
+                    </tr>
+                    @for (int i = 0; i < Model.DetallesForm.Count; i++)
+                    {
+                        <tr>
+                            <td><input class="form-control" asp-for="DetallesForm[i].Producto" /></td>
+                            <td><input class="form-control" type="number" step="0.01" asp-for="DetallesForm[i].Precio" /></td>
+                            <td><input class="form-control" type="number" step="0.01" asp-for="DetallesForm[i].Cantidad" /></td>
+                            <td><input class="form-control" type="number" step="0.01" asp-for="DetallesForm[i].Iva" /></td>
+                        </tr>
+                    }
+                </table>
+            </div>
+        }
+
+        @if (ViewData.ContainsKey("Mensaje"))
+        {
+            @await Html.PartialAsync("../Emergentes/Mensajes.cshtml");
+        }
+
+        @if (Model.Ventas != null && Model.Borrando)
+        {
+            <div class="popup">
+                <div class="pp_ms_inner">
+                    <div style="width:95%">
+                        <h2 align="left">Mensaje</h2>
+                        <h4 align="left">¿Desea borrar la Venta?</h4>
+                        <h6>@Model.Ventas.Codigo</h6>
+                        <input type="submit" value="Cerrar" asp-page-handler="BtCerrar" class="btn btn-secondary" />
+                        <input type="submit" value="Borrar"  asp-page-handler="BtBorrar"  class="btn btn-danger" />
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (Model.Lista != null && Model.Lista.Count > 0)
+        {
+            <table class="tb_data table table-striped table-bordered table-hover">
+                <tr>
+                    <th>Código</th>
+                    <th>Cliente</th>
+                    <th>Vehículo</th>
+                    <th>Cantidad</th>
+                    <th>Descuento</th>
+                    <th>Total</th>
+                    <th>Fecha</th>
+                    <th>Auditoría</th>
+                    <th></th>
+                </tr>
+                @foreach (var elemento in Model.Lista)
+                {
+                    <tr>
+                        <td>@elemento.Codigo</td>
+                        <td>@elemento.Cliente</td>
+                        <td>@elemento.Vehiculo</td>
+                        <td>@elemento.Cantidad</td>
+                        <td>@elemento.Descuento</td>
+                        <td>@elemento.Total</td>
+                        <td>@elemento.FechaVenta.ToString("dd/MM/yyyy")</td>
+                        <td>
+                            @if (elemento.Auditorias != null && elemento.Auditorias.Count > 0)
+                            {
+                                @foreach (var aud in elemento.Auditorias)
+                                {
+                                    <span>@aud.Descripcion - @aud.Fecha.ToString("dd/MM/yyyy HH:mm")</span><br />
+                                }
+                            }
+                            else
+                            {
+                                <span>Sin auditoría</span>
+                            }
+                        </td>
+                        <td>
+                            <input type="submit" value="Modificar" asp-page-handler="BtModificar"
+                                   asp-route-data="@elemento.Id" class="btn btn-secondary" />
+                            <input type="submit" value="Borrar"    asp-page-handler="BtBorrarVal"
+                                   asp-route-data="@elemento.Id" class="btn btn-secondary" />
+                        </td>
+                    </tr>
+                }
+            </table>
+        }
+    </form>
+</div>

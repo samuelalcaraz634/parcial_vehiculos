@@ -9,7 +9,7 @@ namespace sa_vehiculos_lib.implementaciones
         private IConexion? iConexion;
         private static readonly int AñoActual = DateTime.Now.Year;
 
- 
+
         public List<Ventas> Consultar()
         {
             this.iConexion = new Conexion();
@@ -31,7 +31,7 @@ namespace sa_vehiculos_lib.implementaciones
             return lista;
         }
 
- 
+
         public Ventas ConsultarId(int id)
         {
             this.iConexion = new Conexion();
@@ -51,7 +51,7 @@ namespace sa_vehiculos_lib.implementaciones
             return venta;
         }
 
- 
+
         public Ventas Guardar(Ventas entidad)
         {
             if (entidad.Id != 0)
@@ -86,6 +86,8 @@ namespace sa_vehiculos_lib.implementaciones
             this.iConexion = new Conexion();
             this.iConexion.string_conexion = Configuraciones.obtener("string_conexion");
 
+            // ✅ FIX Bug 2: con NoTracking eliminado en Conexion.cs, el contexto
+            // mantiene el rastro de la entidad entre los dos SaveChanges
             this.iConexion.Ventas!.Add(entidad);
             this.iConexion.SaveChanges(); // EF asigna el Id aquí
 
@@ -141,7 +143,6 @@ namespace sa_vehiculos_lib.implementaciones
 
             this.iConexion.Ventas!.Update(entidad);
 
-  
             var detallesViejos = this.iConexion.Detalles!
                 .Where(x => x.Venta == entidad.Id)
                 .ToList();
@@ -149,7 +150,7 @@ namespace sa_vehiculos_lib.implementaciones
 
             foreach (var detalle in entidad.Detalles!)
             {
-                detalle.Id = 0; 
+                detalle.Id = 0;
                 detalle.Venta = entidad.Id;
                 this.iConexion.Detalles!.Add(detalle);
             }
@@ -173,7 +174,6 @@ namespace sa_vehiculos_lib.implementaciones
             var venta = this.iConexion.Ventas!.FirstOrDefault(x => x.Id == id)
                 ?? throw new Exception($"No existe una venta con Id {id}.");
 
-   
             this.iConexion.Auditorias!.Add(new Auditorias
             {
                 Venta = id,
@@ -182,7 +182,6 @@ namespace sa_vehiculos_lib.implementaciones
             });
             this.iConexion.SaveChanges();
 
-      
             var detalles = this.iConexion.Detalles!.Where(x => x.Venta == id).ToList();
             var auditorias = this.iConexion.Auditorias!.Where(x => x.Venta == id).ToList();
 
@@ -192,7 +191,7 @@ namespace sa_vehiculos_lib.implementaciones
             this.iConexion.SaveChanges();
         }
 
-       
+
         public bool ValidarCodigoDuplicado(string codigo)
         {
             if (string.IsNullOrEmpty(codigo))
@@ -204,7 +203,7 @@ namespace sa_vehiculos_lib.implementaciones
             return this.iConexion.Ventas!.Any(x => x.Codigo == codigo);
         }
 
-        
+
         public decimal CalcularDescuento(decimal cantidad, string vehiculo)
         {
             if (cantidad >= 2)
@@ -213,7 +212,6 @@ namespace sa_vehiculos_lib.implementaciones
             int año = ExtraerAñoDelVehiculo(vehiculo);
             return año >= AñoActual ? 0.10m : 0.17m;
         }
-
 
 
         private int ExtraerAñoDelVehiculo(string? vehiculo)
@@ -229,3 +227,4 @@ namespace sa_vehiculos_lib.implementaciones
         }
     }
 }
+

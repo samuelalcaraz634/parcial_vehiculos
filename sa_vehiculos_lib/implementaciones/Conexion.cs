@@ -11,7 +11,7 @@ namespace sa_vehiculos_lib.implementaciones
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             optionsBuilder.UseSqlServer(this.string_conexion!, p => { });
-            optionsBuilder.UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking);
+
         }
 
         public DbSet<Ventas>? Ventas { get; set; }
